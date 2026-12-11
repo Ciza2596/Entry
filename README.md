@@ -114,10 +114,10 @@ public class RemoveExample : MonoBehaviour
     private void Awake()
     {
         Entry.Initialize();
-        Entry.BindAndSelf(new Foo());  // Instance Foo is registered with two keys, Foo and IFoo.
+        Entry.BindAndSelf<IFoo, Foo>(new Foo());  // Instance Foo is registered with two keys, Foo and IFoo.
         
-        Entry.RemoveKey<Foo>();        // Remove key Foo from instance Foo. Instance Foo won't be removed from Entry, because it still has a key, IFoo.
-        Entry.RemoveKey<IFoo>();       // Instance Foo and key IFoo are both removed.
+        Entry.RemoveKey(typeof(Foo));             // Remove key Foo from instance Foo. Instance Foo won't be removed from Entry, because it still has a key, IFoo.
+        Entry.RemoveKey(typeof(IFoo));            // Instance Foo and key IFoo are both removed.
     }
 }
 ```
@@ -130,9 +130,9 @@ public class RemoveExample : MonoBehaviour
     private void Awake()
     {
         Entry.Initialize();
-        Entry.BindAndSelf(new Foo());  // Instance Foo is registered with two keys, Foo and IFoo.
+        Entry.BindAndSelf<IFoo, Foo>(new Foo());  // Instance Foo is registered with two keys, Foo and IFoo.
         
-        Entry.RemoveInstance<Foo>();   // Instance Foo, key Foo and key IFoo are all removed.
+        Entry.RemoveInstance(typeof(Foo));        // Instance Foo, key Foo and key IFoo are all removed.
     }
 }
 ```
@@ -208,25 +208,25 @@ public class ILateTickableExample : MonoBehaviour
 }
 ```
 
-4 - **IDisposable**
+4 - **IReleasable**
 
-When an instance that implements IDisposable is removed, the method Dispose() will be called.
+When an instance that implements IReleasable is removed, the method Release() will be called.
 ```csharp
-public class Foo: IDisposable
+public class Foo: IReleasable
 {
-    public void Dispose()
+    public void Release()
     {
         // Do some thing.
     }
 }
 
-public class IDisposableExample : MonoBehaviour
+public class IReleasableExample : MonoBehaviour
 {
     private void Awake()
     {
         Entry.Initialize();
         Entry.Bind(new Foo());
-        Entry.Remove<Foo>();    // Foo is removed and its method Dispose() is called.
+        Entry.RemoveInstance(typeof(Foo));    // Foo is removed and its method Release() is called.
     }
 }
 ```
