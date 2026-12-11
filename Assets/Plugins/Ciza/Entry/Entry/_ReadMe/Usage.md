@@ -5,21 +5,6 @@
 > 讀者：Host。只寫怎麼呼叫；內部結構見 `Feature/Architecture.md`。
 > 在 Host 的位置：`Library/PackageCache/com.ciza.entry@*/`，**唯讀**。要改套件請到 repo `Ciza2596/Entry`。
 
-## 目錄
-
-1. [概觀](#1-概觀)
-2. [必守規則](#2-必守規則)
-3. [Installer](#3-installer)
-4. [生命週期](#4-生命週期)
-5. [主要 API](#5-主要-api)
-6. [存讀檔](#6-存讀檔)
-7. [製作資料](#7-製作資料)
-8. [慣例](#8-慣例)
-9. [不要直接呼叫](#9-不要直接呼叫)
-10. [已知限制](#10-已知限制)
-
----
-
 ## 1. 概觀
 
 Entry 是靜態、以型別為 key 的物件註冊表，同時用 Unity 的 `FixedUpdate` / `Update` / `LateUpdate` 驅動一般 C# 物件。
