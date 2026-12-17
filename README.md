@@ -3,6 +3,11 @@
 https://github.com/Ciza2596/Entry.git?path=Assets/Plugins/Ciza/Entry/Entry
 ```
 
+# Test
+```
+https://github.com/Ciza2596/Entry.git?path=Assets/Plugins/Ciza/Entry.Test/Entry.Test
+```
+
 ## Info
 Entry is an object manager. It supports unity callback methods including FixedUpdate, Update and  LateUpdate.
 
